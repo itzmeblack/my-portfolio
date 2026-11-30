@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
+import type { devData } from "@/data/dev";
+import type { editorData } from "@/data/editor";
 
 interface AboutProps {
-  data: any;
+  data: typeof devData | typeof editorData;
 }
 
 export function About({ data }: AboutProps) {
@@ -29,7 +30,7 @@ export function About({ data }: AboutProps) {
           </div>
 
           <div className="space-y-4">
-            {data.about.details.map((detail: any, i: number) => (
+            {data.about.details.map((detail, i: number) => (
               <Reveal key={i} delay={i * 0.1}>
                 <div className="flex items-center justify-between py-4 border-b border-border">
                   <span className="text-sm text-text-tertiary uppercase tracking-wider">

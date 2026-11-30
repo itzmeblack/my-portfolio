@@ -1,12 +1,52 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ChannelShowcase } from "@/components/ui/ChannelShowcase";
 
+interface WorkProject {
+  title: string;
+  description: string;
+  category?: string;
+  tools: string[];
+  year: string;
+  link: string;
+  image: string;
+  video?: string;
+}
+
+interface WorkVideo {
+  title: string;
+  link: string;
+  thumbnail: string;
+  views: string;
+}
+
+interface WorkChannel {
+  name: string;
+  milestone: string;
+  description: string;
+  image: string;
+  link?: string;
+  popularLabel?: string;
+  videos: WorkVideo[];
+  reels?: WorkVideo[];
+  isInstagram?: boolean;
+}
+
+interface WorkCategory {
+  title: string;
+  description: string;
+  type?: string;
+  channels?: WorkChannel[];
+  projects?: WorkProject[];
+}
+
 interface WorkProps {
-  data: any;
+  data: {
+    projects?: WorkProject[];
+    workCategories?: WorkCategory[];
+  };
 }
 
 export function Work({ data }: WorkProps) {
@@ -22,7 +62,7 @@ export function Work({ data }: WorkProps) {
           </Reveal>
 
           <div className="mt-16 space-y-20">
-            {data.workCategories.map((category: any, ci: number) => (
+            {data.workCategories.map((category) => (
               <div key={category.title}>
                 <Reveal>
                   <div className="flex items-baseline gap-4 mb-8">
@@ -36,17 +76,19 @@ export function Work({ data }: WorkProps) {
                 </Reveal>
 
                 {category.type === "channel-showcase" ? (
-                  <ChannelShowcase channels={category.channels} />
+                  <ChannelShowcase channels={category.channels ?? []} />
                 ) : (
                   <div className={`grid gap-4 ${
                     category.title === "Short Format"
-                      ? "grid-cols-2 sm:grid-cols-4"
-                      : "grid-cols-1 md:grid-cols-2"
+                      ? "grid-cols-2 sm:grid-cols-2 lg:grid-cols-4"
+                      : category.title === "Long Format" || category.title === "After Effects Projects"
+                        ? "grid-cols-2 md:grid-cols-2"
+                        : "grid-cols-1 md:grid-cols-2"
                   }`}>
-                    {category.projects.map((project: any, pi: number) => (
-                      <Reveal key={project.title} delay={pi * 0.1}>
-                        <ProjectCard project={project} />
-                      </Reveal>
+                    {(category.projects ?? []).map((project, pi: number) => (
+                        <Reveal key={project.title} delay={pi * 0.1} className="h-full">
+                          <ProjectCard project={project} />
+                        </Reveal>
                     ))}
                   </div>
                 )}
@@ -69,7 +111,7 @@ export function Work({ data }: WorkProps) {
         </Reveal>
 
         <div className="mt-12 grid md:grid-cols-2 gap-6">
-          {data.projects.map((project: any, i: number) => (
+          {(data.projects ?? []).map((project, i: number) => (
             <Reveal key={project.title} delay={i * 0.1}>
               <ProjectCard project={project} />
             </Reveal>

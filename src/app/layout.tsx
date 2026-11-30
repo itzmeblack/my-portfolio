@@ -3,6 +3,8 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { ModeProvider } from "@/lib/context/ModeContext";
 import { ThemeProvider } from "@/lib/context/ThemeContext";
+import { PlaybackProvider } from "@/lib/context/PlaybackContext";
+import { ModeTransitionOverlay } from "@/components/layout/ModeTransitionOverlay";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -44,7 +46,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
-          <ModeProvider>{children}</ModeProvider>
+          <PlaybackProvider>
+            <ModeProvider>
+              <ModeTransitionOverlay />
+              {children}
+            </ModeProvider>
+          </PlaybackProvider>
         </ThemeProvider>
       </body>
     </html>

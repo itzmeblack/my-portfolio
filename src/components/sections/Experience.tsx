@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
+import type { devData } from "@/data/dev";
+import type { editorData } from "@/data/editor";
 
 interface ExperienceProps {
-  data: any;
+  data: typeof devData | typeof editorData;
 }
 
 export function Experience({ data }: ExperienceProps) {
@@ -18,7 +19,7 @@ export function Experience({ data }: ExperienceProps) {
         </Reveal>
 
         <div className="mt-12 space-y-0">
-          {data.experience.map((exp: any, i: number) => (
+          {data.experience.map((exp, i: number) => (
             <Reveal key={i} delay={i * 0.1}>
               <div className="relative pl-8 pb-12 last:pb-0">
                 {/* Timeline line */}

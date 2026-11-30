@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c6f135;
+}
+
+@property --accent-dim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(198, 241, 53, 0.12);
+}
+
+@property --accent-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(198, 241, 53, 0.25);
+}
+
 :root {
   /* Neutral palette */
   --bg-primary: #0a0a0a;
@@ -21,11 +39,17 @@
   --duration-fast: 200ms;
   --duration-normal: 400ms;
   --duration-slow: 800ms;
+  --duration-mode-color: 900ms;
 
   /* Spacing */
   --section-gap: clamp(80px, 12vw, 160px);
   --container: 1200px;
   --radius: 12px;
+
+  transition:
+    --accent var(--duration-mode-color) var(--ease-in-out),
+    --accent-dim var(--duration-mode-color) var(--ease-in-out),
+    --accent-glow var(--duration-mode-color) var(--ease-in-out);
 }
 
 [data-theme="light"] {
@@ -66,7 +90,6 @@
               border-color var(--duration-normal) var(--ease-out),
               fill var(--duration-normal) var(--ease-out),
               stroke var(--duration-normal) var(--ease-out);
-  user-select: none;
 }
 
 input, textarea, [contenteditable] {

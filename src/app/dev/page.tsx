@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useMode } from "@/lib/context/ModeContext";
-import { ModeTransitionOverlay } from "@/components/layout/ModeTransitionOverlay";
 import { Cursor } from "@/components/ui/Cursor";
 import { BackToTop } from "@/components/ui/BackToTop";
 
@@ -15,7 +14,6 @@ export default function DevPage() {
 
   return (
     <>
-      <ModeTransitionOverlay />
       <Cursor />
       <main className="flex min-h-screen items-center justify-center px-6">
         <motion.div

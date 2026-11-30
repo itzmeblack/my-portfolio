@@ -1,12 +1,10 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useMode } from "@/lib/context/ModeContext";
-import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
 export function ModeSwitch() {
   const { mode, switchMode, isTransitioning } = useMode();
-  const reduced = useReducedMotion();
 
   const handleSwitch = () => {
     switchMode(mode === "dev" ? "editor" : "dev");
@@ -16,7 +14,7 @@ export function ModeSwitch() {
     <button
       onClick={handleSwitch}
       disabled={isTransitioning}
-      className="relative flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors hover:border-accent/40 disabled:opacity-50"
+      className="relative flex min-h-11 items-center gap-2 rounded-full border border-border px-3 py-2 text-xs font-medium uppercase tracking-wider transition-colors hover:border-accent/40 disabled:opacity-50"
       aria-label={`Switch to ${mode === "dev" ? "Editor" : "Developer"} mode`}
     >
       <span className={`transition-opacity duration-200 ${mode === "dev" ? "opacity-100" : "opacity-40"}`}>

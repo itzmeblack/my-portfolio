@@ -4,10 +4,13 @@ import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { AvailabilityIndicator } from "@/components/ui/AvailabilityIndicator";
 import { Counter } from "@/components/ui/Counter";
+import type { devData } from "@/data/dev";
+import type { editorData } from "@/data/editor";
+import type { shared as sharedData } from "@/data/shared";
 
 interface HeroProps {
-  data: any;
-  shared: any;
+  data: typeof devData | typeof editorData;
+  shared: typeof sharedData;
 }
 
 export function Hero({ data, shared }: HeroProps) {
@@ -90,7 +93,7 @@ export function Hero({ data, shared }: HeroProps) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            {data.stats.map((stat: any, i: number) => (
+            {data.stats.map((stat, i: number) => (
               <div key={i}>
                 <div className="text-3xl sm:text-4xl font-display font-bold text-accent">
                   <Counter value={stat.value} suffix={stat.suffix} />

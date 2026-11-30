@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
+import { videoUrl } from "../../lib/r2";
+import { isTouchDevice } from "../../lib/is-touch";
+import { usePlayback } from "../../lib/context/PlaybackContext";
 
 interface ProjectCardProps {
   project: {
     title: string;
     description: string;
-    category: string;
+    category?: string;
     tools: string[];
     year: string;
     link: string;
@@ -45,37 +48,69 @@ function getEmbedUrl(url: string): string {
   if (url.includes("tiktok.com")) {
     return `https://www.tiktok.com/embed/v2/${videoId}`;
   }
-  return `https://www.youtube.com/embed/${videoId}?autoplay=0&mute=1&controls=1`;
+  return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&controls=1`;
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const [playing, setPlaying] = useState(false);
+  const playbackId = useId();
+  const { activeId, play, stop } = usePlayback();
+  const [hoverPlaying, setHoverPlaying] = useState(false);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const hasVideo = isVideoLink(project.link) || isLocalVideo(project.image) || Boolean(project.video);
+  const touchPlaying = activeId === playbackId;
+  const playing = hoverPlaying || touchPlaying;
+
+  useEffect(() => () => stop(playbackId), [playbackId, stop]);
+
+  const playWithSound = (event: { preventDefault(): void; stopPropagation(): void }) => {
+    event.preventDefault();
+    event.stopPropagation();
+    play(playbackId, mediaRef.current);
+    requestAnimationFrame(() => {
+      videoRef.current?.play().catch(() => {});
+    });
+  };
+
+  const handleMediaClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (isTouchDevice() && hasVideo && !touchPlaying) {
+      event.preventDefault();
+      event.stopPropagation();
+      playWithSound(event);
+    }
+  };
 
   return (
     <motion.a
       href={project.link || undefined}
       target={project.link ? "_blank" : undefined}
       rel={project.link ? "noopener noreferrer" : undefined}
-      className="group block rounded-[var(--radius)] border border-border bg-bg-secondary overflow-hidden transition-colors hover:border-accent/30"
+      className="group flex h-full flex-col rounded-[var(--radius)] border border-border bg-bg-secondary overflow-hidden transition-colors hover:border-accent/30"
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3 }}
       onClick={!project.link ? (e) => e.preventDefault() : undefined}
     >
       {/* Media preview */}
       <div
+        ref={mediaRef}
         className={`relative bg-bg-tertiary overflow-hidden ${
           project.category === "TikTok" || project.category === "Short" || project.category === "Reel"
             ? "aspect-[9/16]"
             : "aspect-[16/10]"
         }`}
-        onMouseEnter={() => setPlaying(true)}
-        onMouseLeave={() => setPlaying(false)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setHoverPlaying(true);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") setHoverPlaying(false);
+        }}
+        onClick={handleMediaClick}
       >
         {playing && hasVideo && (!isTikTokLink(project.link) || project.video) ? (
           project.video ? (
             <video
-              src={project.video}
+              ref={videoRef}
+              src={videoUrl(project.video)}
               className="absolute inset-0 w-full h-full object-cover"
               autoPlay
               loop
@@ -83,7 +118,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
             />
           ) : isLocalVideo(project.image) ? (
             <video
-              src={project.image}
+              ref={videoRef}
+              src={videoUrl(project.image)}
               className="absolute inset-0 w-full h-full object-cover"
               autoPlay
               loop
@@ -111,19 +147,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {/* Play icon overlay */}
             {hasVideo && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-colors">
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                <span onClick={playWithSound} className="cursor-pointer">
                   <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
                     <circle cx="24" cy="24" r="24" fill="rgba(0,0,0,0.6)" />
                     <path d="M19 16l16 8-16 8V16z" fill="white" />
                   </svg>
-                </div>
+                </span>
               </div>
             )}
           </>
         )}
       </div>
 
-      <div className="p-6">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between">
           <span className="text-xs text-text-tertiary uppercase tracking-wider">
             {project.category}
@@ -136,7 +172,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <p className="mt-2 text-sm text-text-secondary leading-relaxed">
           {project.description}
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-auto flex flex-wrap gap-2 pt-4">
           {project.tools.map((tool) => (
             <span
               key={tool}

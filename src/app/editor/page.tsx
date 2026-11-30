@@ -10,12 +10,10 @@ import { Experience } from "@/components/sections/Experience";
 import { Contact } from "@/components/sections/Contact";
 import { Cursor } from "@/components/ui/Cursor";
 import { BackToTop } from "@/components/ui/BackToTop";
-import { ModeTransitionOverlay } from "@/components/layout/ModeTransitionOverlay";
 
 export default function EditorPage() {
   return (
     <>
-      <ModeTransitionOverlay />
       <Cursor />
       <Navbar data={editorData} shared={shared} />
       <main>

@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import type { devData } from "@/data/dev";
+import type { editorData } from "@/data/editor";
+import type { shared as sharedData } from "@/data/shared";
 
 interface ContactProps {
-  data: any;
-  shared: any;
+  data: typeof devData | typeof editorData;
+  shared: typeof sharedData;
 }
 
 export function Contact({ data, shared }: ContactProps) {

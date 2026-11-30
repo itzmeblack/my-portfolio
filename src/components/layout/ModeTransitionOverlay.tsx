@@ -1,42 +1,38 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useMode } from "@/lib/context/ModeContext";
+import { motion } from "framer-motion";
+import {
+  MODE_TRANSITION_COVER_MS,
+  MODE_TRANSITION_REVEAL_MS,
+  useMode,
+} from "@/lib/context/ModeContext";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function ModeTransitionOverlay() {
-  const { isTransitioning, mode } = useMode();
+  const { transitionPhase } = useMode();
   const reduced = useReducedMotion();
 
-  if (reduced) return null;
+  if (reduced || !transitionPhase) return null;
+
+  const covering = transitionPhase === "cover";
 
   return (
-    <AnimatePresence>
-      {isTransitioning && (
-        <motion.div
-          className="fixed inset-0 z-[100] pointer-events-none"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.1 }}
-        >
-          <motion.div
-            className="absolute inset-0 bg-accent"
-            initial={{
-              clipPath: "circle(0% at 90% 24px)",
-            }}
-            animate={{
-              clipPath: "circle(150% at 90% 24px)",
-            }}
-            exit={{
-              clipPath: "circle(0% at 90% 24px)",
-            }}
-            transition={{
-              duration: 0.8,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          />
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <motion.div className="fixed inset-0 z-[100] pointer-events-auto" aria-hidden="true">
+      <motion.div
+        className="absolute inset-0 bg-accent"
+        initial={{ clipPath: "circle(0% at 90% 24px)" }}
+        animate={{
+          clipPath: covering
+            ? "circle(150% at 90% 24px)"
+            : "circle(0% at 90% 24px)",
+          transition: {
+            duration: (covering ? MODE_TRANSITION_COVER_MS : MODE_TRANSITION_REVEAL_MS) / 1000,
+            ease,
+          },
+        }}
+      />
+    </motion.div>
   );
 }

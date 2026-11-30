@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import type { shared as sharedData } from "@/data/shared";
 
 interface FooterProps {
-  shared: any;
+  shared: typeof sharedData;
 }
 
 export function Footer({ shared }: FooterProps) {
@@ -15,7 +15,7 @@ export function Footer({ shared }: FooterProps) {
             &copy; {new Date().getFullYear()} {shared.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            {shared.socials.map((social: any) => (
+            {shared.socials.map((social) => (
               <a
                 key={social.label}
                 href={social.href}

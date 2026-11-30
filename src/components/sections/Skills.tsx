@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
+import type { devData } from "@/data/dev";
+import type { editorData } from "@/data/editor";
 
 interface SkillsProps {
-  data: any;
+  data: typeof devData | typeof editorData;
 }
 
 export function Skills({ data }: SkillsProps) {
@@ -18,7 +20,7 @@ export function Skills({ data }: SkillsProps) {
         </Reveal>
 
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.skills.map((skill: any, i: number) => (
+          {data.skills.map((skill, i: number) => (
             <Reveal key={skill.name} delay={i * 0.05}>
               <div className="group relative rounded-[var(--radius)] border border-border bg-bg-primary p-6 transition-colors hover:border-accent/30">
                 <div className="text-sm text-text-tertiary uppercase tracking-wider">

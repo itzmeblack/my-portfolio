@@ -39,6 +39,7 @@ export const editorData = {
           description: "Worked with this channel from day one. Grew from 0 to 100K with consistent editing.",
           link: "https://www.youtube.com/@moodinmaze",
           image: "/thumbnails/moodinmaze-avatar.jpg",
+          popularLabel: "Popular Videos",
           videos: [
             { title: "STORY TIME CHINA | | 🇨🇳​🐀9​ كيفاش كانت الحياة ديالي فشينوى و علاش مشيت فلول", link: "https://youtu.be/xuLMGiAegg8", thumbnail: "https://i.ytimg.com/vi/xuLMGiAegg8/hqdefault.jpg", views: "270K" },
             { title: "REACTION WITH @chaos333gg 😂 || المغاربة صدقوا كايعرفوا يطيبووا 🍔🇲🇦", link: "https://youtu.be/Jzm_R2TH048", thumbnail: "https://i.ytimg.com/vi/Jzm_R2TH048/hqdefault.jpg", views: "230K" },
@@ -134,9 +135,9 @@ export const editorData = {
           isInstagram: true,
           videos: [],
           reels: [
-            { title: "Reel 1", link: "/videos/volcano%20reels/Li%20bgha%20yzhiha%20f%20merrakch%20%20%20%20%20Code%20promo%20-%20Chaos%20(discount%20-10%25).mp4", thumbnail: "/thumbnails/volcano-reel-1.jpg", views: "" },
-            { title: "Reel 2", link: "/videos/volcano%20reels/Rwiiiina%20ratnod%20Stream%20W-%20Chaos%20%20Promo%20code%20Chaos%20(discount%20-10%25).%20Recap%20central%20cee.mp4", thumbnail: "/thumbnails/volcano-reel-2.jpg", views: "" },
-            { title: "Reel 3", link: "/videos/volcano%20reels/Souel%20lmjerreb%20@chaos.3.3.3%20Code%20promo%20-%20CHAOS%20(Discount%20-10%25)W%20allah%20yrhem%20lwalidin.mp4", thumbnail: "/thumbnails/volcano-reel-3.jpg", views: "" },
+            { title: "Reel 1", link: "/videos/volcano%20reels/Li%20bgha%20yzhiha%20f%20merrakch%20%F0%9F%8C%8B%F0%9F%A7%A1Code%20promo%20-%20Chaos%20(discount%20-10%25).mp4", thumbnail: "/thumbnails/volcano-reel-1.jpg", views: "" },
+            { title: "Reel 2", link: "/videos/volcano%20reels/Rwiiiina%20ratnod%20%F0%9F%8C%8B%20Stream%20W-%20Chaos%20%F0%9F%8C%B6%EF%B8%8F%20Promo%20code%20Chaos%20(discount%20-10%25).%20Recap%20central%20cee.mp4", thumbnail: "/thumbnails/volcano-reel-2.jpg", views: "" },
+            { title: "Reel 3", link: "/videos/volcano%20reels/Souel%20lmjerreb%20%F0%9F%8C%8B%F0%9F%A7%A1%20@chaos.3.3.3%20Code%20promo%20-%20CHAOS%20(Discount%20-10%25)W%20allah%20yrhem%20lwalidin.mp4", thumbnail: "/thumbnails/volcano-reel-3.jpg", views: "" },
           ],
         },
       ],
@@ -193,7 +194,7 @@ export const editorData = {
       projects: [
         {
           title: "Showing My Records",
-          description: "Long-form content for creators and brands.",
+          description: "A personal sit-down with an OnlyFans creator showing her records and talking through the moments, milestones, and stories behind them.",
           tools: ["Premiere Pro", "After Effects"],
           year: "2025",
           link: "https://drive.google.com/drive/folders/1p1cRoyxvIsoYNfffzU8VlNrn9C9ykQ0m?usp=sharing",
@@ -202,7 +203,7 @@ export const editorData = {
         },
         {
           title: "Vitality Bowls",
-          description: "Long-form content for creators and brands.",
+          description: "A cooking-focused video with two OnlyFans creators making vitality bowls from scratch, showing the ingredients, prep, and their banter while they build the dishes.",
           tools: ["Premiere Pro", "After Effects"],
           year: "2025",
           link: "https://drive.google.com/drive/folders/1p1cRoyxvIsoYNfffzU8VlNrn9C9ykQ0m?usp=sharing",
@@ -211,7 +212,7 @@ export const editorData = {
         },
         {
           title: "Patrick Day",
-          description: "Long-form content for creators and brands.",
+          description: "A green-themed cooking video where an OnlyFans creator makes a meal for Patrick Day, mixing recipe steps, jokes, and a St. Patrick’s Day vibe.",
           tools: ["Premiere Pro", "After Effects"],
           year: "2025",
           link: "https://drive.google.com/drive/folders/1p1cRoyxvIsoYNfffzU8VlNrn9C9ykQ0m?usp=sharing",
@@ -220,7 +221,7 @@ export const editorData = {
         },
         {
           title: "Q and A with Skyler",
-          description: "Long-form content for creators and brands.",
+          description: "Skyler, an OnlyFans creator, answers personal questions about work, life, boundaries, and what people usually get wrong about her job.",
           tools: ["Premiere Pro", "After Effects"],
           year: "2025",
           link: "https://drive.google.com/drive/folders/1p1cRoyxvIsoYNfffzU8VlNrn9C9ykQ0m?usp=sharing",
