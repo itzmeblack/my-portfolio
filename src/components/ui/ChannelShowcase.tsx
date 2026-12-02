@@ -186,6 +186,8 @@ function ReelCard({
         <video
           ref={videoRef}
           src={videoUrl(reel.link)}
+          poster={reel.thumbnail || undefined}
+          preload="auto"
           className="absolute inset-0 w-full h-full object-cover"
           autoPlay
           loop

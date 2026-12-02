@@ -111,6 +111,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <video
               ref={videoRef}
               src={videoUrl(project.video)}
+              poster={project.image && !project.image.includes("placeholder") ? project.image : undefined}
+              preload="auto"
               className="absolute inset-0 w-full h-full object-cover"
               autoPlay
               loop
@@ -120,6 +122,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <video
               ref={videoRef}
               src={videoUrl(project.image)}
+              preload="auto"
               className="absolute inset-0 w-full h-full object-cover"
               autoPlay
               loop
