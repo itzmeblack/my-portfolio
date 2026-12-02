@@ -14,10 +14,12 @@ interface ContactProps {
 
 export function Contact({ data, shared }: ContactProps) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("sending");
+    setErrorMessage("");
     const form = e.currentTarget;
     const formData = new FormData(form);
 
@@ -30,15 +32,24 @@ export function Contact({ data, shared }: ContactProps) {
           email: formData.get("email"),
           message: formData.get("message"),
           _subject: "New message from your portfolio",
+          _captcha: "false",
+          _template: "table",
         }),
       });
-      if (res.ok) {
+      const payload = (await res.json().catch(() => null)) as
+        | { success?: boolean | string; message?: string }
+        | null;
+      const success = payload?.success === true || payload?.success === "true";
+
+      if (res.ok && success) {
         setStatus("sent");
         form.reset();
       } else {
+        setErrorMessage(payload?.message ?? "Something went wrong. Try again.");
         setStatus("error");
       }
     } catch {
+      setErrorMessage("Could not send the message. Check your connection and try again.");
       setStatus("error");
     }
   };
@@ -128,7 +139,9 @@ export function Contact({ data, shared }: ContactProps) {
                   <p className="mt-4 text-sm text-accent">Message sent. I&apos;ll get back to you soon.</p>
                 )}
                 {status === "error" && (
-                  <p className="mt-4 text-sm text-red-500">Something went wrong. Try again.</p>
+                  <p className="mt-4 text-sm text-red-500">
+                    {errorMessage || "Something went wrong. Try again."}
+                  </p>
                 )}
               </div>
             </form>
